@@ -1,0 +1,13 @@
+{
+  "appId": "com.baysicmusic.app",
+  "appName": "BaysicMusic",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": true,
+    "backgroundColor": "#141417"
+  },
+  "server": {
+    "url": "https://ais-pre-xqlzwnnblmz7s2wbe7a2vy-506621154359.asia-northeast1.run.app/BaysicMusic.html",
+    "cleartext": true
+  }
+}

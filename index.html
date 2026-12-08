@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#072038" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Baysic Music" />
+  <title>Baysic Music — Streaming Musik</title>
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="theme-blue">
+  <!-- Latar Dekoratif Tema Global (Coklat Pegunungan, Hijau Padang Rumput, Biru Pantai) -->
+  <div id="theme-scenery-layer" class="theme-scenery-layer" aria-hidden="true"></div>
+
+  <!-- 1. ANIMASI MASUK APLIKASI (SPLASH SCREEN) -->
+  <div id="splash-screen" class="splash-screen" aria-hidden="false">
+    <div class="splash-theme-tint"></div>
+    <div class="splash-bg-glow"></div>
+    <div class="splash-bg-glow secondary"></div>
+    <div class="splash-content">
+      <div class="splash-logo-wrap">
+        <div class="splash-orbital-ring"></div>
+        <div class="splash-pulse-ring"></div>
+        <div class="splash-pulse-ring delay"></div>
+        <div class="splash-logo-circle">
+          <svg viewBox="0 0 24 24" class="splash-play-icon" fill="currentColor">
+            <path d="M8 5.14v14l11-7-11-7z" />
+          </svg>
+        </div>
+      </div>
+      <h1 class="splash-title">Baysic <span>Music</span></h1>
+      <p class="splash-subtitle">Musik Indonesia, Trending, Korea, Thailand, Filipina &amp; Inggris</p>
+      <div class="splash-equalizer" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <div class="splash-loading-bar" aria-hidden="true"><span></span></div>
+    </div>
+  </div>
+
+  <!-- 2. HALAMAN LOGIN AKUN GMAIL -->
+  <div id="login-screen" class="login-screen hidden">
+    <div class="login-ambient-bg"></div>
+    <div class="login-card">
+      <div class="login-top-row">
+        <div class="login-brand">
+          <div class="brand-badge">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z" /></svg>
+          </div>
+          <span>Baysic Music</span>
+        </div>
+        <div class="login-theme-dots" title="Pilih Tema Latar">
+          <button type="button" class="theme-dot dot-brown" data-quick-theme="brown" aria-label="Tema Coklat Pegunungan"></button>
+          <button type="button" class="theme-dot dot-green" data-quick-theme="green" aria-label="Tema Hijau Padang Rumput"></button>
+          <button type="button" class="theme-dot dot-blue" data-quick-theme="blue" aria-label="Tema Biru Pantai"></button>
+        </div>
+      </div>
+
+      <div class="google-pill-header">
+        <!-- Google G SVG -->
+        <svg class="google-g-icon" viewBox="0 0 24 24">
+          <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+          <path fill="#34A853" d="M12 24c3.3 0 6.08-1.09 8.1-2.96l-3.88-3.05c-1.1.74-2.51 1.18-4.22 1.18-3.24 0-5.99-2.19-6.97-5.14H1.02v3.14C3.05 21.2 7.23 24 12 24Z"/>
+          <path fill="#FBBC05" d="M5.03 14.03c-.25-.74-.39-1.53-.39-2.34s.14-1.6.39-2.34V6.21H1.02A11.98 11.98 0 0 0 0 11.69c0 1.94.46 3.77 1.02 5.48l4.01-3.14Z"/>
+          <path fill="#EA4335" d="M12 4.75c1.8 0 3.41.62 4.68 1.83l3.51-3.51C18.07 1.19 15.3 0 12 0 7.23 0 3.05 2.8 1.02 6.86l4.01 3.14c.98-2.95 3.73-5.25 6.97-5.25Z"/>
+        </svg>
+        <span>Masuk dengan Google</span>
+      </div>
+
+      <h2 class="login-heading">Pilih atau masukkan akun Gmail</h2>
+      <p class="login-desc">Simpan lagu favorit, riwayat terakhir diputar, dan sinkronkan preferensi musikmu.</p>
+
+      <!-- Quick Saved / Demo Gmail Account Picker -->
+      <div class="saved-accounts-list" id="saved-accounts-list">
+        <button type="button" class="saved-account-item" data-email="Daniby1MIN@gmail.com" data-name="Arodani Arif Wicaksono">
+          <div class="account-avatar theme-avatar-badge">A</div>
+          <div class="account-info">
+            <span class="account-name">Arodani Arif Wicaksono</span>
+            <span class="account-email">Daniby1MIN@gmail.com</span>
+          </div>
+          <span class="account-arrow">→</span>
+        </button>
+        <button type="button" class="saved-account-item" data-email="Nandaby1MIN@gmail.com" data-name="Fernanda Rahadiyanti">
+          <div class="account-avatar theme-avatar-badge">F</div>
+          <div class="account-info">
+            <span class="account-name">Fernanda Rahadiyanti</span>
+            <span class="account-email">Nandaby1MIN@gmail.com</span>
+          </div>
+          <span class="account-arrow">→</span>
+        </button>
+        <button type="button" class="saved-account-item" data-email="triaby1MIN@gmail.com" data-name="Tria Yuliana">
+          <div class="account-avatar theme-avatar-badge">T</div>
+          <div class="account-info">
+            <span class="account-name">Tria Yuliana</span>
+            <span class="account-email">triaby1MIN@gmail.com</span>
+          </div>
+          <span class="account-arrow">→</span>
+        </button>
+      </div>
+
+      <div class="login-divider"><span>atau gunakan akun Gmail lain</span></div>
+
+      <form id="gmail-login-form" class="gmail-form" novalidate>
+        <div class="input-group">
+          <label for="login-name">Nama Tampilan</label>
+          <input type="text" id="login-name" placeholder="Contoh: Debby" autocomplete="name" required />
+        </div>
+        <div class="input-group">
+          <label for="login-email">Alamat Gmail</label>
+          <input type="email" id="login-email" placeholder="nama.kamu@gmail.com" autocomplete="email" required />
+        </div>
+        <div class="input-group">
+          <label for="login-password">Kata Sandi</label>
+          <input type="password" id="login-password" placeholder="Masukkan kata sandi" autocomplete="current-password" required />
+        </div>
+        <p id="login-error" class="login-error hidden"></p>
+        <button type="submit" class="btn-gmail-submit">
+          <span>Masuk ke Baysic Music</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. SHELL UTAMA APLIKASI -->
+  <div id="app-shell" class="app-shell hidden">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="header-left">
+        <!-- 3 Garis Hamburger Menu di Pojok Kiri Atas -->
+        <button id="menu-toggle-btn" class="icon-btn hamburger-btn" aria-label="Buka menu navigasi" title="Menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+        <button id="brand-home-btn" class="header-brand" title="Kembali ke Beranda">
+          <span class="brand-badge small">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z" /></svg>
+          </span>
+          <span class="brand-text">Baysic Music</span>
+        </button>
+      </div>
+
+      <!-- Kolom Pencarian -->
+      <div class="header-search">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="search"
+            id="search-input"
+            placeholder="Cari lagu, artis, I-Pop, K-Pop, T-Pop, Filipina, Inggris..."
+            autocomplete="off"
+          />
+          <button id="clear-search-btn" class="clear-search hidden" aria-label="Hapus pencarian">✕</button>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <label class="upload-local-btn" title="Putar MP3/MP4 dari perangkat">
+          <input type="file" id="local-file-input" class="sr-only-input" accept="audio/*,video/*,.mp3,.mp4,.m4a,.wav,.aac,.ogg,.webm" />
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+          <span class="upload-label">Lagu Lokal</span>
+        </label>
+
+        <button id="profile-btn" class="profile-pill" title="Akun & Pengaturan">
+          <span id="header-avatar" class="profile-avatar">U</span>
+          <span id="header-username" class="profile-name">User</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Backdrop untuk Drawer -->
+    <div id="drawer-backdrop" class="drawer-backdrop hidden"></div>
+
+    <!-- Sidebar / Drawer Menu (3 Garis) -->
+    <aside id="sidebar-drawer" class="sidebar-drawer" aria-label="Menu Navigasi">
+      <div class="drawer-header">
+        <div class="header-brand">
+          <span class="brand-badge small">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z" /></svg>
+          </span>
+          <span class="brand-text">Baysic Music</span>
+        </div>
+        <button id="drawer-close-btn" class="icon-btn" aria-label="Tutup menu">✕</button>
+      </div>
+
+      <nav class="drawer-nav">
+        <button class="nav-item active" data-view="home">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+          <span>Beranda</span>
+        </button>
+        <button class="nav-item" data-view="albums">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+          <span>Album</span>
+        </button>
+        <button class="nav-item" data-view="favorites">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+          <span>Lagu Favorit</span>
+          <span id="nav-fav-count" class="nav-badge">0</span>
+        </button>
+        <button class="nav-item" data-view="recent">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="9"></circle>
+            <polyline points="12 7 12 12 15 15"></polyline>
+          </svg>
+          <span>Terakhir Diputar</span>
+        </button>
+        <div class="nav-divider"></div>
+        <button class="nav-item" data-view="settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <span>Pengaturan</span>
+        </button>
+      </nav>
+
+      <div class="drawer-footer">
+        <div class="drawer-user-card">
+          <div id="drawer-avatar" class="profile-avatar">U</div>
+          <div class="drawer-user-meta">
+            <strong id="drawer-username">User</strong>
+            <span id="drawer-email">user@gmail.com</span>
+          </div>
+        </div>
+        <button id="drawer-logout-btn" class="btn-logout-small">Keluar Akun</button>
+      </div>
+    </aside>
+
+    <!-- Konten Utama -->
+    <main id="main-content" class="main-content">
+      <!-- Dynamic views rendered by app.js -->
+    </main>
+
+    <!-- Mini Player Bar di Bawah -->
+    <div id="mini-player" class="mini-player hidden">
+      <div class="mini-progress-track" id="mini-progress-track">
+        <div class="mini-progress-fill" id="mini-progress-fill"></div>
+      </div>
+      <div class="mini-player-inner">
+        <div class="mini-song-info" id="open-full-player-area">
+          <img id="mini-cover" src="" alt="Cover" class="mini-cover" />
+          <div class="mini-meta">
+            <div id="mini-title" class="mini-title">Pilih lagu</div>
+            <div id="mini-artist" class="mini-artist">Baysic Music</div>
+          </div>
+        </div>
+
+        <div class="mini-controls">
+          <button id="mini-prev-btn" class="icon-btn" title="Sebelumnya" aria-label="Lagu sebelumnya">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+          </button>
+          <button id="mini-play-btn" class="play-circle-btn" title="Putar / Jeda" aria-label="Putar atau jeda">
+            <svg id="mini-play-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          </button>
+          <button id="mini-next-btn" class="icon-btn" title="Berikutnya" aria-label="Lagu berikutnya">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+          </button>
+        </div>
+
+        <div class="mini-extra">
+          <button id="mini-fav-btn" class="icon-btn fav-btn" title="Favorit" aria-label="Tambah ke favorit">♡</button>
+          <div class="volume-wrap">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+            <input type="range" id="mini-volume" min="0" max="1" step="0.02" value="0.75" aria-label="Volume" />
+          </div>
+          <button id="expand-player-btn" class="btn-expand-player" title="Buka tampilan lagu, video & lirik">
+            <span>Lirik &amp; Video</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+              <polyline points="18 15 12 9 6 15"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. TAMPILAN LAGU FULLSCREEN (VIDEO / LATAR ALBUM + LIRIK SINKRON) -->
+    <section id="full-player" class="full-player soft-hidden" aria-hidden="true" aria-label="Pemutar Lagu Lengkap">
+      <div id="full-player-backdrop" class="full-player-backdrop"></div>
+
+      <div class="full-player-header">
+        <button id="close-full-player-btn" class="icon-btn" title="Tutup pemutar" aria-label="Kembali">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+
+        <!-- Toggle Mode Video vs Latar Album -->
+        <div class="media-mode-switch" role="tablist" aria-label="Mode Tampilan Lagu">
+          <button id="mode-album-btn" class="mode-tab active" data-mode="album">Latar Album</button>
+          <button id="mode-video-btn" class="mode-tab" data-mode="video">Video</button>
+        </div>
+
+        <button id="full-fav-btn" class="icon-btn fav-btn" title="Favorit">♡</button>
+      </div>
+
+      <div class="full-player-body">
+        <!-- Kolom Kiri: Video / Latar Album + Kontrol Putar -->
+        <div class="player-visual-column">
+          <div class="visual-stage" id="visual-stage">
+            <!-- Mode Latar Album -->
+            <div id="album-art-stage" class="album-art-stage">
+              <img id="full-cover" src="" alt="Latar Album" class="full-cover-img" />
+              <div class="album-vinyl-glow"></div>
+            </div>
+
+            <!-- Mode Video (YouTube Full Video / Canvas Audio-Visual / Native Video MP4 Lokal) -->
+            <div id="video-stage" class="video-stage stage-inactive">
+              <div id="yt-player-host" class="yt-background-host"><div id="yt-iframe-target"></div></div>
+              <canvas id="music-video-canvas" width="720" height="420"></canvas>
+              <video id="local-video-el" class="local-video-el hidden" playsinline webkit-playsinline></video>
+              <div class="video-live-badge">● VIDEO</div>
+            </div>
+          </div>
+
+          <div class="full-track-info">
+            <div class="full-track-artist-wrap">
+              <img id="full-artist-photo" src="" alt="Foto Artis" class="full-artist-photo" />
+              <div>
+                <h2 id="full-title">Judul Lagu</h2>
+                <p id="full-artist">Artis • Genre</p>
+              </div>
+            </div>
+            <span id="full-genre-badge" class="genre-pill">TRENDING</span>
+          </div>
+
+          <!-- Progress & Seek -->
+          <div class="full-progress-wrap">
+            <input type="range" id="full-seek-bar" min="0" max="100" value="0" step="0.1" aria-label="Posisi lagu" />
+            <div class="time-labels">
+              <span id="current-time-label">0:00</span>
+              <span id="total-time-label">0:00</span>
+            </div>
+          </div>
+
+          <!-- Player Controls -->
+          <div class="full-controls">
+            <button id="shuffle-btn" class="icon-btn control-sub" title="Acak">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                <polyline points="16 3 21 3 21 8"></polyline>
+                <line x1="4" y1="20" x2="21" y2="3"></line>
+                <polyline points="21 16 21 21 16 21"></polyline>
+                <line x1="15" y1="15" x2="21" y2="21"></line>
+                <line x1="4" y1="4" x2="9" y2="9"></line>
+              </svg>
+            </button>
+            <button id="full-prev-btn" class="icon-btn control-nav" title="Sebelumnya">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="28" height="28"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+            </button>
+            <button id="full-play-btn" class="play-circle-btn large" title="Putar / Jeda">
+              <svg id="full-play-icon" viewBox="0 0 24 24" fill="currentColor" width="32" height="32"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+            <button id="full-next-btn" class="icon-btn control-nav" title="Berikutnya">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="28" height="28"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+            </button>
+            <button id="repeat-btn" class="icon-btn control-sub" title="Ulangi lagu">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                <polyline points="17 1 21 5 17 9"></polyline>
+                <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                <polyline points="7 23 3 19 7 15"></polyline>
+                <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Lirik Lagu Sinkron & Antrean -->
+        <div class="player-lyrics-column">
+          <div class="lyrics-panel-tabs">
+            <button id="tab-lyrics-btn" class="panel-tab active">Lirik Lagu</button>
+            <button id="tab-queue-btn" class="panel-tab">Antrean Berikutnya</button>
+          </div>
+
+          <div id="lyrics-container" class="lyrics-container">
+            <!-- Lyrics lines rendered dynamically -->
+          </div>
+
+          <div id="queue-container" class="queue-container hidden">
+            <!-- Queue rendered dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Toast Notifikasi -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="data.js"></script>
+  <script src="audio-engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
